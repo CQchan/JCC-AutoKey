@@ -1,0 +1,4 @@
+beautifulsoup4==4.14.3
+Requests==2.33.1
+thefuzz==0.22.1
+zhconv==1.4.3

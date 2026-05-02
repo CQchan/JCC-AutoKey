@@ -45,7 +45,8 @@ def get_args():
         choices=["zh-cn", "zh-tw", "zh-hk", "zh-sg", "zh-hans", "zh-hant"],
         help="中文转换选项"
     )
-
+    ### 被解析后的命令行参数被封装在一个argparse.
+    ### Namespace对象其实就是一个简化版字典，直接通过点号访问属性，例如 args.date, args.zh_convert
     return parser.parse_args()
 ### 知识补充：add_argument() 方法用于定义该脚本可以接受的命令行参数。
 ### "date"无前缀，表示这是个位置参数（必须且顺序固定），参数名就是"date"
@@ -53,8 +54,7 @@ def get_args():
 ### parser.parse_args() 会提取命令行参数，并封装进一个Namespace对象并返回。参数名为属性名(Attribute Name)。
 ### 通过指定 type=valid_date，date 参数会被传递给valid_date函数执行。
 ### 如果valid_date成功返回 datetime.date 对象，则该对象会赋值给 Namespace对象的date属性的属性值(Attribute Value)。
-### Namespace对象其实就是一个简化版字典，直接通过点号访问属性，例如 args.date, args.zh_convert
-### 属性名对应dict的key, 属性值对应dict的value
+
 
 
 def valid_date(date_str):
