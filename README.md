@@ -1,6 +1,6 @@
-# JCC-AutoSlides
+# JCC-AutoKey
 
-JCC-AutoSlides 项目用于为东京耶稣会中国中心（Jesuit China Center, Tokyo）提供自动化的 Keynote 演示文稿生成支持。生成的演示文稿经进一步编辑、校对后，用于在每周的感恩圣祭中投影展示经文与歌曲内容。
+JCC-AutoKey 项目用于为东京耶稣会中国中心（Jesuit China Center, Tokyo）提供自动化的 Keynote 演示文稿生成支持。生成的演示文稿经进一步编辑、校对后，用于在每周的感恩圣祭中投影展示经文与歌曲内容。
 
 ## 安装依赖
 ```Shell
