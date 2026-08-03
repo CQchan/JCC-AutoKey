@@ -5,7 +5,7 @@ get_liturgy.py: 从万有真原网站获取指定日期的弥撒经文并打印
     # 显示帮助信息
     python -W ignore get_liturgy.py -h
 
-    # 获取2024年1月1日的经文（原文为简体），并转为繁体（默认）
+    # 获取2024年1月1日的经文
     python get_liturgy.py 2024-01-01
 
     # 获取2024年1月1日的经文（原文为简体），并转换为香港繁体
@@ -41,8 +41,8 @@ def get_args():
     # 2. 可选参数：语言转换
     parser.add_argument(
         "-z", "--zh_convert", # 增加短选项 -z 方便输入
-        default="zh-hant",
-        choices=["zh-cn", "zh-tw", "zh-hk", "zh-sg", "zh-hans", "zh-hant"],
+        default="none",
+        choices=["none", "zh-cn", "zh-tw", "zh-hk", "zh-sg", "zh-hans", "zh-hant"],
         help="中文转换选项"
     )
     ### 被解析后的命令行参数被封装在一个argparse.
@@ -113,14 +113,14 @@ def get_liturgy(date):
         return None
 
 
-def extract_section_text(content, keyword, zh_convert='zh-hant'):
+def extract_section_text(content, keyword, zh_convert='none'):
     '''
     keyword: eg. "title", "集祷经", "读经一", "阿肋路亚", "福音", "献礼经", etc.
-    zh_convert: zh-cn 大陆简体  zh-tw 台灣正體  zh-hk 香港繁體  zh-sg 马新简体  zh-hans 简体  zh-hant 繁體
+    zh_convert: none 不做转换 zh-cn 大陆简体  zh-tw 台灣正體  zh-hk 香港繁體  zh-sg 马新简体  zh-hans 简体  zh-hant 繁體
     '''
     if keyword == "title":
         title = content.h3.get_text(strip=True) # 获取h3 tag内的标题，就是"常年期第四主日"这种
-        title = convert(title, zh_convert)
+        if zh_convert != 'none': title = convert(title, zh_convert)
         return [title]
     
     else:
@@ -144,7 +144,7 @@ def extract_section_text(content, keyword, zh_convert='zh-hant'):
                 p = strong.find_parent('p')
                 if p:
                     lines = list(p.stripped_strings)
-                    lines = [convert(line, zh_convert) for line in lines]
+                    if zh_convert != 'none': lines = [convert(line, zh_convert) for line in lines]
                     return lines
                     # 我算是看懂了，因为这里直接return了，所以如果有多个匹配项，只会返回第一个。这个需要日后修改。
 
