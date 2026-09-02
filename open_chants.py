@@ -69,7 +69,7 @@ def find_and_open_songs(song_list, search_directory):
             if target_path:
                 # 打印日志显示是用什么变体匹配到的，方便确认
                 print(f"✅ [{type_label} | {best_score}%] '{song}' (搜:'{search_term_used}') -> 打开: {best_match_name}")
-                subprocess.run(["open", str(target_path)])
+                subprocess.run(["open", "-a", "Keynote", str(target_path)])
             else:
                 print(f"❌ '{song}' 匹配到了 '{best_match_name}' 但路径解析失败。")
         else:
